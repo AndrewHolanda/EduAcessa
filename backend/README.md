@@ -20,8 +20,18 @@ The API runs at `http://localhost:3333`. To check if it is working, open `http:/
 |---|---|
 | `PORT` | Port where the API runs. Default: `3333` |
 | `DATABASE_URL` | PostgreSQL connection string. Without it, the API runs but every route that needs the database returns `503` |
+| `DATABASE_SSL` | `true` for databases that use SSL, such as Supabase. Default: `false` |
 | `JWT_SECRET` | Secret used to sign login tokens. **Required.** Use a long random text and never commit it |
 | `JWT_EXPIRES_IN` | How long a login lasts. Default: `30d` |
+
+## Using Supabase
+
+1. In the Supabase project, click **Connect** and choose **Session pooler** (it works on IPv4 networks)
+2. Copy the connection string into `DATABASE_URL` and replace `[YOUR-PASSWORD]` with the database password. If the password has special characters, percent-encode them
+3. Remove any `?sslmode=...` from the end of the string and set `DATABASE_SSL=true`
+4. Run `npm run db:setup` to create the tables
+
+`DATABASE_SSL=true` encrypts the connection but does not verify the server certificate. To verify it, download the root certificate from the Supabase database settings and pass it to the `ssl` option in `src/db/index.ts`.
 
 ## Scripts
 
