@@ -18,6 +18,8 @@ function required(name: string): string {
 export const env = {
   port: Number(process.env.PORT ?? 3333),
   databaseUrl: process.env.DATABASE_URL ?? '',
+  // true for online databases such as Supabase, which use encrypted connections
+  databaseSsl: process.env.DATABASE_SSL === 'true',
   jwtSecret: required('JWT_SECRET'),
   jwtExpiresIn: process.env.JWT_EXPIRES_IN ?? '30d',
 };

@@ -4,7 +4,12 @@ import { HttpError } from '../utils/httpError';
 
 // A pool reuses database connections instead of opening a new one on every request
 export const pool = env.databaseUrl
-  ? new Pool({ connectionString: env.databaseUrl })
+  ? new Pool({
+      connectionString: env.databaseUrl,
+      // Encrypts the connection. The server certificate is not verified,
+      // which matches the "require" SSL mode recommended by Supabase
+      ssl: env.databaseSsl ? { rejectUnauthorized: false } : undefined,
+    })
   : null;
 
 // Prevents the server from crashing if an idle connection drops
